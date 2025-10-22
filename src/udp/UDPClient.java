@@ -8,7 +8,7 @@ public class UDPClient {
     private static final String SERVER_HOST = "localhost";
     private static final int SERVER_PORT = 9090;
     private static final int BUFFER_SIZE = 1024;
-    private static final int TIMEOUT = 1000; // 1 second
+    private static final int TIMEOUT = 5000; // 1 second
 
     public static void main(String[] args) {
         int numMessages = args.length > 0 ? Integer.parseInt(args[0]) : 100;

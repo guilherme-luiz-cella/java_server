@@ -1,24 +1,24 @@
-# TCP vs UDP Protocol Comparison
+# Comparativo de Protocolos TCP vs UDP
 
-This project implements TCP and UDP client-server communication with full handshake simulation, message exchange, and performance comparison.
+Este projeto implementa comunicação cliente-servidor utilizando os protocolos TCP e UDP, com simulação completa de handshake, troca de mensagens e comparação de desempenho.
 
-## Features
+## Funcionalidades
 
-### TCP Implementation
+### Implementação TCP
 
-- ✓ Three-way handshake (SYN → SYN-ACK → ACK)
-- ✓ Reliable message delivery
-- ✓ Connection termination (FIN → ACK → FIN → ACK)
-- ✓ Performance metrics (time, average, loss rate)
+- ✓ Handshake de três vias (SYN → SYN-ACK → ACK)
+- ✓ Entrega confiável de mensagens
+- ✓ Finalização de conexão (FIN → ACK → FIN → ACK)
+- ✓ Métricas de desempenho (tempo, média, taxa de perda)
 
-### UDP Implementation
+### Implementação UDP
 
-- ✓ Simulated handshake
-- ✓ Fast, connectionless communication
-- ✓ Simulated connection termination
-- ✓ Performance metrics with loss tracking
+- ✓ Handshake simulado
+- ✓ Comunicação rápida e sem conexão
+- ✓ Finalização de conexão simulada
+- ✓ Métricas de desempenho com rastreamento de perdas
 
-## Project Structure
+## Estrutura do Projeto
 
 ```
 .
@@ -30,13 +30,13 @@ This project implements TCP and UDP client-server communication with full handsh
 │   │   ├── UDPServer.java
 │   │   └── UDPClient.java
 │   └── PerformanceComparison.java
-├── bin/ (compiled classes)
+├── bin/ (classes compiladas)
 ├── compile.sh (Linux/Mac)
 ├── compile.bat (Windows)
 └── README.md
 ```
 
-## Compilation
+## Compilação
 
 ### Linux/Mac:
 
@@ -51,187 +51,187 @@ chmod +x compile.sh
 compile.bat
 ```
 
-### Manual Compilation:
+### Compilação Manual:
 
 ```bash
 javac -d bin src/tcp/*.java src/udp/*.java src/*.java
 ```
 
-## Running the Application
+## Execução da Aplicação
 
-### 1. Start the Servers
+### 1. Inicie os Servidores
 
-**Terminal 1 - TCP Server:**
+**Terminal 1 - Servidor TCP:**
 
 ```bash
 java -cp bin tcp.TCPServer
 ```
 
-**Terminal 2 - UDP Server:**
+**Terminal 2 - Servidor UDP:**
 
 ```bash
 java -cp bin udp.UDPServer
 ```
 
-### 2. Run the Clients
+### 2. Execute os Clientes
 
-**TCP Client (100 messages):**
+**Cliente TCP (100 mensagens):**
 
 ```bash
 java -cp bin tcp.TCPClient 100
 ```
 
-**UDP Client (100 messages):**
+**Cliente UDP (100 mensagens):**
 
 ```bash
 java -cp bin udp.UDPClient 100
 ```
 
-**Custom message count:**
+**Quantidade personalizada de mensagens:**
 
 ```bash
 java -cp bin tcp.TCPClient 500
 java -cp bin udp.UDPClient 500
 ```
 
-### 3. Run Performance Comparison
+### 3. Execute o Comparativo de Desempenho
 
-This will automatically test both protocols with 100, 200, 300, 400, and 500 messages:
+Isso irá testar automaticamente ambos os protocolos com 100, 200, 300, 400 e 500 mensagens:
 
-**Make sure both servers are running first!**
+**Certifique-se de que ambos os servidores estejam em execução!**
 
 ```bash
 java -cp bin PerformanceComparison
 ```
 
-## Performance Metrics
+## Métricas de Desempenho
 
-The application measures:
+A aplicação mede:
 
-- **Total time**: Complete execution time in milliseconds
-- **Average time**: Time per message in milliseconds
-- **Message losses**: Total lost messages and loss rate percentage
-- **Reliability**: Packet delivery success rate
+- **Tempo total**: Tempo total de execução em milissegundos
+- **Tempo médio**: Tempo por mensagem em milissegundos
+- **Perda de mensagens**: Total de mensagens perdidas e percentual de perda
+- **Confiabilidade**: Taxa de sucesso na entrega dos pacotes
 
-## Protocol Comparison
+## Comparativo dos Protocolos
 
-### TCP (Transmission Control Protocol)
+### TCP (Protocolo de Controle de Transmissão)
 
-- **✓ Reliable**: Guaranteed delivery with acknowledgments
-- **✓ Ordered**: Packets arrive in order
-- **✓ Connection-oriented**: Requires handshake
-- **✗ Slower**: Due to overhead and error checking
-- **✗ More resource intensive**: Uses more bandwidth
-- **Use cases**: File transfer, email, web browsing, databases
+- **✓ Confiável**: Entrega garantida com confirmações
+- **✓ Ordenado**: Pacotes chegam na ordem correta
+- **✓ Orientado à conexão**: Requer handshake
+- **✗ Mais lento**: Devido ao overhead e verificação de erros
+- **✗ Mais uso de recursos**: Consome mais banda
+- **Casos de uso**: Transferência de arquivos, e-mail, navegação web, bancos de dados
 
-### UDP (User Datagram Protocol)
+### UDP (Protocolo de Datagrama do Usuário)
 
-- **✓ Fast**: Minimal overhead
-- **✓ Lightweight**: Lower resource usage
-- **✓ Low latency**: No handshake delay
-- **✗ Unreliable**: No delivery guarantees
-- **✗ Unordered**: Packets may arrive out of order
-- **✗ No flow control**: Can overwhelm receivers
-- **Use cases**: Streaming, gaming, DNS, VoIP, live broadcasts
+- **✓ Rápido**: Mínimo overhead
+- **✓ Leve**: Menor uso de recursos
+- **✓ Baixa latência**: Sem atraso de handshake
+- **✗ Não confiável**: Sem garantias de entrega
+- **✗ Não ordenado**: Pacotes podem chegar fora de ordem
+- **✗ Sem controle de fluxo**: Pode sobrecarregar o receptor
+- **Casos de uso**: Streaming, jogos, DNS, VoIP, transmissões ao vivo
 
-## Example Output
+## Exemplo de Saída
 
-### TCP Client:
+### Cliente TCP:
 
 ```
-[CLIENT] SYN sent
-[CLIENT] SYN-ACK received
-[CLIENT] ACK sent - Connection established
+[CLIENTE] SYN enviado
+[CLIENTE] SYN-ACK recebido
+[CLIENTE] ACK enviado - Conexão estabelecida
 
-[CLIENT] Sent: Message #1
-[CLIENT] Response: Message received: Message #1
+[CLIENTE] Enviado: Mensagem #1
+[CLIENTE] Resposta: Mensagem recebida: Mensagem #1
 ...
-[CLIENT] Sent: Message #100
-[CLIENT] Response: Message received: Message #100
+[CLIENTE] Enviado: Mensagem #100
+[CLIENTE] Resposta: Mensagem recebida: Mensagem #100
 
-[CLIENT] Performance Metrics:
-Total messages: 100
-Total time: 245 ms
-Average time per message: 2.4500 ms
-Message loss: 0 (0.00%)
+[CLIENTE] Métricas de Desempenho:
+Total de mensagens: 100
+Tempo total: 245 ms
+Tempo médio por mensagem: 2.4500 ms
+Perda de mensagens: 0 (0.00%)
 
-[CLIENT] Initiating connection termination...
-[CLIENT] FIN sent
-[CLIENT] ACK received
-[CLIENT] FIN received
-[CLIENT] ACK sent - Connection closed
+[CLIENTE] Iniciando finalização da conexão...
+[CLIENTE] FIN enviado
+[CLIENTE] ACK recebido
+[CLIENTE] FIN recebido
+[CLIENTE] ACK enviado - Conexão encerrada
 ```
 
-### UDP Client:
+### Cliente UDP:
 
 ```
-[CLIENT] SYN sent
-[CLIENT] SYN-ACK received
-[CLIENT] ACK sent - Connection established
+[CLIENTE] SYN enviado
+[CLIENTE] SYN-ACK recebido
+[CLIENTE] ACK enviado - Conexão estabelecida
 
-[CLIENT] Sent: Message #1
-[CLIENT] Response: Message received: Message #1
+[CLIENTE] Enviado: Mensagem #1
+[CLIENTE] Resposta: Mensagem recebida: Mensagem #1
 ...
-[CLIENT] Sent: Message #100
-[CLIENT] Response: Message received: Message #100
+[CLIENTE] Enviado: Mensagem #100
+[CLIENTE] Resposta: Mensagem recebida: Mensagem #100
 
-[CLIENT] Performance Metrics:
-Total messages: 100
-Total time: 156 ms
-Average time per message: 1.5600 ms
-Messages lost: 2 (2.00%)
+[CLIENTE] Métricas de Desempenho:
+Total de mensagens: 100
+Tempo total: 156 ms
+Tempo médio por mensagem: 1.5600 ms
+Mensagens perdidas: 2 (2.00%)
 
-[CLIENT] Initiating connection termination...
-[CLIENT] FIN sent
-[CLIENT] ACK received
-[CLIENT] FIN received
-[CLIENT] ACK sent - Connection closed
+[CLIENTE] Iniciando finalização da conexão...
+[CLIENTE] FIN enviado
+[CLIENTE] ACK recebido
+[CLIENTE] FIN recebido
+[CLIENTE] ACK enviado - Conexão encerrada
 ```
 
-## Understanding the Handshake
+## Entendendo o Handshake
 
-### TCP Three-Way Handshake:
+### Handshake de Três Vias do TCP:
 
-1. **Client → Server**: SYN (Synchronize)
-2. **Server → Client**: SYN-ACK (Synchronize-Acknowledge)
-3. **Client → Server**: ACK (Acknowledge)
+1. **Cliente → Servidor**: SYN (Sincronizar)
+2. **Servidor → Cliente**: SYN-ACK (Sincronizar-Ack)
+3. **Cliente → Servidor**: ACK (Confirmação)
 
-### Connection Termination (Four-Way):
+### Finalização da Conexão (Quatro Vias):
 
-1. **Client → Server**: FIN (Finish)
-2. **Server → Client**: ACK (Acknowledge)
-3. **Server → Client**: FIN (Finish)
-4. **Client → Server**: ACK (Acknowledge)
+1. **Cliente → Servidor**: FIN (Finalizar)
+2. **Servidor → Cliente**: ACK (Confirmação)
+3. **Servidor → Cliente**: FIN (Finalizar)
+4. **Cliente → Servidor**: ACK (Confirmação)
 
-## Notes
+## Observações
 
-- TCP shows 0% message loss due to built-in reliability mechanisms
-- UDP may show message losses depending on network conditions and timeout settings
-- Performance varies based on system load and network conditions
-- TCP servers support multiple concurrent clients using threading
-- UDP is connectionless but we simulate connection states for comparison
-- The timeout for UDP is set to 1 second (configurable in UDPClient.java)
+- O TCP apresenta 0% de perda de mensagens devido aos mecanismos de confiabilidade
+- O UDP pode apresentar perdas de mensagens dependendo das condições da rede e configurações de timeout
+- O desempenho varia conforme carga do sistema e condições da rede
+- Servidores TCP suportam múltiplos clientes simultâneos usando threads
+- UDP é sem conexão, mas simulamos estados de conexão para fins de comparação
+- O timeout do UDP está configurado para 1 segundo (ajustável em UDPClient.java)
 
-## Troubleshooting
+## Solução de Problemas
 
-### Port Already in Use:
+### Porta já está em uso:
 
-If you get a "port already in use" error, either:
+Se aparecer erro de "porta já está em uso", faça:
 
-- Stop the existing server
-- Change the PORT constant in the server files
+- Pare o servidor existente
+- Altere a constante PORT nos arquivos do servidor
 
-### Connection Refused:
+### Conexão recusada:
 
-Make sure the server is running before starting the client
+Certifique-se de que o servidor está em execução antes de iniciar o cliente
 
-### High UDP Loss Rate:
+### Alta taxa de perda no UDP:
 
-Try increasing the TIMEOUT value in UDPClient.java or reducing the number of messages
+Tente aumentar o valor de TIMEOUT em UDPClient.java ou reduzir o número de mensagens
 
-## License
+## Licença
 
-This is an educational project demonstrating network protocol concepts.
+Projeto educacional para demonstração de conceitos de protocolos de rede.
 
 # Relatório Comparativo: TCP vs UDP
 
@@ -250,19 +250,19 @@ Este relatório apresenta os resultados dos testes de desempenho entre os protoc
 #### TCP
 
 ```
-Total messages: 100
-Total time: 245 ms
-Average time per message: 2.4500 ms
-Message loss: 0 (0.00%)
+Total de mensagens: 100
+Tempo total: 245 ms
+Tempo médio por mensagem: 2.4500 ms
+Perda de mensagens: 0 (0.00%)
 ```
 
 #### UDP
 
 ```
-Total messages: 100
-Total time: 156 ms
-Average time per message: 1.5600 ms
-Messages lost: 2 (2.00%)
+Total de mensagens: 100
+Tempo total: 156 ms
+Tempo médio por mensagem: 1.5600 ms
+Mensagens perdidas: 2 (2.00%)
 ```
 
 ### Tabela Comparativa
